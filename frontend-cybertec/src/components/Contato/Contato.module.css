@@ -1,0 +1,190 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: stretch;
+  gap: clamp(20px, 3vw, 32px);
+  padding-top: clamp(8px, 2vw, 24px);
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.icone {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--border-accent);
+  border-radius: var(--r-md);
+  background: var(--surface-tint);
+  color: var(--accent);
+}
+
+.cardCorpo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cardTitulo {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.cardTexto {
+  font-size: 1rem;
+  font-style: normal;
+  line-height: 1.55;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.cardAcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.horarios {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.horarios li {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 0.95rem;
+}
+
+.horarios strong {
+  color: var(--text-strong);
+}
+
+.horarios span {
+  color: var(--text-muted);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 6px 14px 6px 12px;
+  border-radius: var(--r-pill);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.ponto {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.aberto {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.fechando {
+  background: #fffbeb;
+  color: #b45309;
+}
+
+.almoco,
+.fechado {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.mapa {
+  position: relative;
+  min-height: 420px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 32px;
+  background: var(--surface-muted);
+  box-shadow: var(--shadow-md);
+}
+
+.mapaCarregando {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  background: linear-gradient(100deg, var(--surface-muted) 30%, #e8eef6 50%, var(--surface-muted) 70%);
+  background-size: 220% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.mapaAlternativo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  height: 100%;
+  min-height: 420px;
+  padding: 32px;
+  text-align: center;
+  color: var(--accent);
+  background:
+    radial-gradient(60% 70% at 50% 40%, rgba(37, 99, 235, 0.1), transparent 70%),
+    var(--surface-tint);
+}
+
+.mapaAlternativo p {
+  color: var(--text);
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mapa,
+  .mapaCarregando,
+  .mapaAlternativo {
+    min-height: 340px;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 18px;
+    gap: 14px;
+  }
+}

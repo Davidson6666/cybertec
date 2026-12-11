@@ -1,0 +1,191 @@
+.cartao {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  padding: 8px 8px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.cartao:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-accent);
+}
+
+.imagem_cartao {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--surface-muted);
+}
+
+/* absoluta de propósito: num grid de altura automática o height:100% vira a
+   altura natural da foto, o contain deixa de valer e o quadro corta a imagem */
+.imagem {
+  position: absolute;
+  inset: 8px;
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+  object-fit: contain;
+  /* fundo branco das fotos de produto se funde com o tom do quadro */
+  mix-blend-mode: multiply;
+  transition: transform 0.5s var(--ease-out-soft);
+}
+
+.cartao:hover .imagem {
+  transform: scale(1.05);
+}
+
+.corpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 8px;
+}
+
+.titulo {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  min-height: 2.8em;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--text);
+}
+
+/* o link cobre o cartão inteiro */
+.link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-lg);
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible::after {
+  outline: 2px solid var(--accent-soft);
+  outline-offset: 3px;
+}
+
+.preco {
+  margin-top: auto;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-strong);
+}
+
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  margin: 0 8px;
+  padding: 2px 0 0;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: color var(--transition-base);
+}
+
+.cartao:hover .cta {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.ctaCurto {
+  display: none;
+}
+
+.badge {
+  align-self: flex-start;
+  margin: 0 8px;
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  background: var(--surface-muted);
+  color: var(--text-faint);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.indisponivel {
+  box-shadow: none;
+}
+
+.indisponivel:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--border);
+}
+
+.indisponivel .imagem_cartao {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+.indisponivel .titulo,
+.indisponivel .preco {
+  color: var(--text-faint);
+}
+
+.indisponivel .preco {
+  text-decoration: line-through;
+}
+
+@media (max-width: 600px) {
+  .cartao {
+    gap: 10px;
+    padding: 6px 6px 12px;
+  }
+
+  .corpo {
+    padding: 0 6px;
+  }
+
+  .titulo {
+    font-size: 0.85rem;
+  }
+
+  .preco {
+    font-size: 1.1rem;
+  }
+
+  .cta {
+    margin: 0 6px;
+    padding: 9px 10px;
+    font-size: 0.82rem;
+  }
+
+  .ctaLongo {
+    display: none;
+  }
+
+  .ctaCurto {
+    display: inline;
+  }
+}

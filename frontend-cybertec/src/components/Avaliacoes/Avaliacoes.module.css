@@ -1,0 +1,261 @@
+.secao {
+  margin-top: clamp(64px, 9vw, 120px);
+  overflow: hidden;
+}
+
+.cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 40px;
+}
+
+.cabecalhoTexto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.etiquetaG {
+  width: 16px;
+  height: 16px;
+}
+
+.titulo {
+  max-width: 18ch;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.resumo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 28px;
+}
+
+.nota {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.notaNumero {
+  font-size: clamp(2.8rem, 5vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-strong);
+}
+
+.nota small {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: var(--text-faint);
+}
+
+.notaEstrelas {
+  font-size: 1.3rem;
+}
+
+.estrelas {
+  display: inline-flex;
+  gap: 1px;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.estrelaCheia {
+  color: #f59e0b;
+}
+
+.estrelaVazia {
+  color: var(--border);
+}
+
+/* ---------- faixa que corre ---------- */
+
+.faixa {
+  margin-top: clamp(28px, 4vw, 48px);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.trilho {
+  list-style: none;
+  display: flex;
+  width: max-content;
+  gap: 20px;
+  padding: 8px 20px 24px 0;
+  animation: correr var(--duracao, 48s) linear infinite;
+}
+
+.faixa:hover .trilho,
+.faixa:focus-within .trilho {
+  animation-play-state: paused;
+}
+
+@keyframes correr {
+  to {
+    transform: translateX(-25%);
+  }
+}
+
+.trilho > li {
+  display: flex;
+  flex: none;
+  width: clamp(290px, 28vw, 360px);
+}
+
+.cartao {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.cartao:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-accent);
+  box-shadow: var(--shadow-md);
+}
+
+.cartaoTopo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cartaoG {
+  width: 20px;
+  height: 20px;
+}
+
+.texto {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  overflow: hidden;
+  margin: 0;
+  font-size: 0.97rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.autor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.avatar {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--surface-tint);
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.autorTexto {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.autorTexto strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.95rem;
+  color: var(--text-strong);
+}
+
+.autorTexto small {
+  font-size: 0.8rem;
+  color: var(--text-faint);
+}
+
+/* com "reduzir animações": sem movimento; a faixa vira uma fileira que se rola */
+@media (prefers-reduced-motion: reduce) {
+  .faixa {
+    /* começa alinhado com o resto do conteúdo (.container) */
+    --alinha: max(var(--gutter), (100vw - var(--content-w)) / 2);
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--alinha);
+  }
+
+  .trilho {
+    animation: none;
+    padding-left: var(--alinha);
+  }
+
+  .trilho > li {
+    scroll-snap-align: start;
+  }
+
+  .trilho > li[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .cabecalho {
+    align-items: flex-start;
+  }
+
+  .trilho > li {
+    width: min(82vw, 330px);
+  }
+}

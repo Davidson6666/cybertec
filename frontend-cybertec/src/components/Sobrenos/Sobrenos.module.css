@@ -1,0 +1,166 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(28px, 6vw, 80px);
+  padding-top: clamp(8px, 2vw, 24px);
+}
+
+.media {
+  max-width: 480px;
+  width: 100%;
+}
+
+.texto {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 62ch;
+}
+
+.texto p {
+  font-size: 1.12rem;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+
+/* o primeiro parágrafo abre o texto, em destaque */
+.texto p:first-child {
+  font-size: 1.28rem;
+  font-weight: 500;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .media {
+    max-width: 440px;
+  }
+}
+
+/* ---------- missão, visão e valores ---------- */
+
+.essencia {
+  padding-top: clamp(56px, 8vw, 104px);
+}
+
+.essenciaTitulo {
+  margin-bottom: clamp(22px, 3vw, 36px);
+  font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.blocos {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.bloco {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: clamp(24px, 3vw, 34px);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.bloco p {
+  max-width: 56ch;
+  font-size: 1.04rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.quem {
+  grid-column: span 5;
+}
+
+.missao {
+  grid-column: span 7;
+}
+
+.visao {
+  grid-column: span 7;
+  background:
+    radial-gradient(70% 100% at 0% 0%, rgba(37, 99, 235, 0.09), transparent 70%),
+    var(--surface-tint);
+  border-color: var(--border-accent);
+}
+
+.valores {
+  grid-column: span 5;
+}
+
+.icone {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 4px;
+  border: 1px solid var(--border-accent);
+  border-radius: var(--r-md);
+  background: var(--surface-tint);
+  color: var(--accent);
+}
+
+.visao .icone {
+  background: var(--surface);
+}
+
+/* frase curta: vira citação, para o cartão não ficar vazio */
+.visao p {
+  max-width: 30ch;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.45;
+  color: var(--text-strong);
+}
+
+.blocoTitulo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chips li {
+  padding: 9px 18px;
+  border: 1px solid var(--border-accent);
+  border-radius: var(--r-pill);
+  background: var(--surface-tint);
+  font-size: 0.97rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .quem,
+  .missao,
+  .visao,
+  .valores {
+    grid-column: 1 / -1;
+  }
+}
